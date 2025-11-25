@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Used Books & Clothes</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        nav {
+            background: #2b6cb0;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: #ebf8ff;
+        }
+        .btn {
+            display: inline-block;
+            background: #2b6cb0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        section {
+            padding: 40px 20px;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: #f8f8f8;
+            padding: 20px;
+            flex: 1;
+            border-radius: 6px;
+        }
+        footer {
+            background: #2b6cb0;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* ✅ Chatbot Styles */
+        #chatbox {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 320px;
+            background: white;
+            border: 2px solid #2b6cb0;
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        #messages {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        #userInput {
+            width: 100%;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+        #bottle {
+            width: 300px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>Donate & Share</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#types">What to Donate</a></li>
+            <li><a href="#donate">Donate Item</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Banner -->
+    <section id="home" class="hero">
+        <h1>Give a Second Life to Your Books & Clothes</h1>
+        <p>Your old items can bring happiness to someone in need.</p>
+        <a href="#donate" class="btn">Donate Now</a>
+    </section>
+
+    <!-- Types of Donations -->
+    <section id="types">
+        <h2>Items You Can Donate</h2>
+        <div class="container">
+            <div class="card">
+                <h3>Books</h3>
+                <p>School books, Novels, Study guides, Story books</p>
+            </div>
+            <div class="card">
+                <h3>Clothes</h3>
+                <p>Kids wear, Men's wear, Women's wear (washed & usable)</p>
+            </div>
+            <div class="card">
+                <h3>Stationery</h3>
+                <p>Notebooks, Pens, Pencils, School bags</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Form -->
+    <section id="donate">
+        <h2>Donate Your Item</h2>
+        <form id="donationForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="text" placeholder="Phone Number" required>
+            <input type="text" placeholder="Item to Donate" required>
+             <input type="text" placeholder="email" required>
+            <textarea placeholder="Pickup Address" required></textarea>
+            <button type="submit" class="btn">Submit Donation</button>
+        </form>
+
+        <!-- Where donations will appear -->
+        <div id="donationList"></div>
+    </section>
+
+    <!-- ✅ Secret Trigger -->
+    <img src="download.jpg" id="bottle" alt="Secret Trigger">
+
+    <!-- ✅ AI Chatbot -->
+    <div id="chatbox">
+        <div id="messages">🤫 You found a secret helper… Ask anything!</div>
+        <textarea id="userInput" placeholder="Type here..."></textarea>
+        <button id="sendBtn">Send</button>
+    </div>
+
+    <footer>
+        <p>© 2025 Donate & Share | Helping the community</p>
+    </footer>
+    <script src="script.js"></script>
+
+    <script>
+document.getElementById("bottle").onclick = function() {
+    const box = document.getElementById("chatbox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+    speak("Hello! You discovered the hidden helper. Ask your questions!");
+    addMessage("🤖 Bot: Hello! You discovered the hidden helper. Ask your questions!");
+};
+
+document.getElementById("sendBtn").onclick = sendToBot;
+document.getElementById("userInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        sendToBot();
+    }
+});
+
+async function sendToBot() {
+    const userText = document.getElementById("userInput").value.trim();
+    if (!userText) return;
+    addMessage("🧑 You: " + userText);
+    document.getElementById("userInput").value = "";
+
+    // Simulated AI typing delay
+    addMessage("🤖 Bot: ...");
+    const reply = await askAI(userText);
+    
+    // Replace the last "..." with the real message
+    const box = document.getElementById("messages");
+    box.innerHTML = box.innerHTML.replace("🤖 Bot: ...", "🤖 Bot: " + reply);
+    box.scrollTop = box.scrollHeight;
+    speak(reply);
+}
+
+function addMessage(text) {
+    const box = document.getElementById("messages");
+    box.innerHTML += "<br>" + text;
+    box.scrollTop = box.scrollHeight;
+}
+
+function speak(text) {
+    const s = new SpeechSynthesisUtterance(text);
+    speechSynthesis.speak(s);
+}
+
+// Simple smart local AI simulation
+async function askAI(prompt) {
+    prompt = prompt.toLowerCase();
+    await new Promise(r => setTimeout(r, 800)); // Simulate thinking delay
+
+    if (prompt.includes("hello") || prompt.includes("hi")) {
+        return "Hello there! How can I help you with donations today?";
+    } else if (prompt.includes("donate")) {
+        return "You can fill out the donation form with your item details and address, and we'll handle the rest!";
+    } else if (prompt.includes("book")) {
+        return "We accept all types of books — textbooks, storybooks, or novels!";
+    } else if (prompt.includes("clothes")) {
+        return "Please make sure the clothes are clean and in good condition before donating.";
+    } else if (prompt.includes("thanks")) {
+        return "You're very welcome! Every small act of kindness counts.";
+    } else {
+        return "I'm your donation helper bot! Ask me about donating books, clothes, or how the process works.";
+    }
+}
+let userName = localStorage.getItem("userName") || ""; 
+const groupMembers = ["Anvita", "Ananya", "Inchara", "Ashwini"]; // your group members
+
+document.getElementById("bottle").onclick = function() {
+    const box = document.getElementById("chatbox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+    if (!userName) {
+        addMessage("🤖 Bot: Hello! I don’t know your name yet. What should I call you?");
+        speak("Hello! What should I call you?");
+    } else {
+        addMessage(🤖 Bot: Welcome back, ${userName}! Ask me anything about donations.);
+        speak(Welcome back, ${userName}!);
+    }
+};
+
+document.getElementById("sendBtn").onclick = sendToBot;
+document.getElementById("userInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        sendToBot();
+    }
+});
+
+async function sendToBot() {
+    const userText = document.getElementById("userInput").value.trim();
+    if (!userText) return;
+    addMessage("🧑 You: " + userText);
+    document.getElementById("userInput").value = "";
+
+    addMessage("🤖 Bot: ...");
+    const reply = await askAI(userText);
+    const box = document.getElementById("messages");
+    box.innerHTML = box.innerHTML.replace("🤖 Bot: ...", "🤖 Bot: " + reply);
+    box.scrollTop = box.scrollHeight;
+    speak(reply);
+}
+
+function addMessage(text) {
+    const box = document.getElementById("messages");
+    box.innerHTML += "<br>" + text;
+    box.scrollTop = box.scrollHeight;
+}
+
+function speak(text) {
+    const s = new SpeechSynthesisUtterance(text);
+    speechSynthesis.speak(s);
+}
+
+// 🤖 Smart AI that remembers names and knows the group
+async function askAI(prompt) {
+    prompt = prompt.trim();
+    await new Promise(r => setTimeout(r, 600));
+
+    if (!userName) {
+        userName = prompt.charAt(0).toUpperCase() + prompt.slice(1).toLowerCase();
+        localStorage.setItem("userName", userName);
+
+        if (groupMembers.includes(userName)) {
+            return Welcome, ${userName}! 🎉 You’re one of the special members of our group — Anvita, Ananya, Inchara, and Ashwini!;
+        } else {
+            return Nice to meet you, ${userName}! You can chat with me about donations and our activities.;
+        }
+    }
+
+    const lower = prompt.toLowerCase();
+
+    if (lower.includes("hello") || lower.includes("hi")) {
+        return Hello ${userName}! How are you today?;
+    } else if (lower.includes("donate")) {
+        return Sure, ${userName}. You can fill out the donation form with your item details and address.;
+    } else if (lower.includes("book")) {
+        return ${userName}, we accept all kinds of books — storybooks, novels, and school textbooks.;
+    } else if (lower.includes("clothes")) {
+        return ${userName}, make sure your donated clothes are clean and in good condition.;
+    } else if (lower.includes("thanks")) {
+        return You're very welcome, ${userName}! Every act of kindness matters.;
+    } else if (lower.includes("bye")) {
+        return Goodbye ${userName}! Have a great day.;
+    } else if (groupMembers.map(n => n.toLowerCase()).includes(lower)) {
+        return ${prompt} is one of the amazing members of our group 💫!;
+    } else {
+        return I'm your helper bot, ${userName}. Ask me about donations or our group activities.;
+    }
+}
+document.getElementById("donationForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    let name = document.querySelector("input[placeholder='Your Name']").value;
+    let phone = document.querySelector("input[placeholder='Phone Number']").value;
+    let item = document.querySelector("input[placeholder='Item to Donate']").value;
+    let address = document.querySelector("textarea").value;
+
+    let list = document.getElementById("donationList");
+
+    list.innerHTML += `
+        <p><b>${name}</b> wants to donate <b>${item}</b>. Contact: ${phone}</p>
+    `;
+
+    alert("✅ Donation Submitted! We will collect it soon.");
+    document.getElementById("donationForm").reset();
+});
+</script>
+
+</body>
+</html>
